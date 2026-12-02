@@ -4,7 +4,7 @@
 
 Put a default-deny policy between your MCP client and SQLite, local documents, fixed HTTPS endpoints, allowlisted commands, or selected tools on trusted upstream MCP servers.
 
-![Terminal demo showing a quarantined document, a denied SQL update, and verification of the audit chain](docs/demo.gif)
+![Warden architecture and live terminal demo showing quarantine, a denied SQL update and a verified audit chain](docs/demo.gif)
 
 The demo runs a real MCP client against the gateway over stdio. Its deterministic client reads a document containing an instruction override, then submits a scripted write attempt. Warden quarantines the document, blocks the update, reads back the original row and verifies the audit chain.
 
