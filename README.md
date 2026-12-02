@@ -1,5 +1,9 @@
 # warden-mcp
 
+[![CI · GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-34465B?style=flat-square)](.github/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-375977?style=flat-square)](pyproject.toml)
+[![License · MIT](https://img.shields.io/badge/License-MIT-425D51?style=flat-square)](LICENSE)
+
 **Zero-Trust Policy Firewall & Audit Proxy for AI Agents and MCP Servers**
 
 Put a default-deny policy between your MCP client and SQLite, local documents, fixed HTTPS endpoints, allowlisted commands, or selected tools on trusted upstream MCP servers.
@@ -89,7 +93,7 @@ Resend the same update in the original MCP session with the ticket as a top-leve
 {"capability":"ledger_review","arguments":{"query":"DELETE FROM ledger_entries WHERE entry_id = 1001"}}
 ```
 
-The readback returns `reviewed`. The delete returns `denied`. Use `warden-mcp replay --ledger .warden/finance-audit.sqlite` to see the approval and denial events.
+The readback returns `reviewed`. The delete returns `denied`. Use `uv run --locked warden-mcp replay --ledger .warden/finance-audit.sqlite` to see the approval and denial events.
 
 ## Policy and controls
 
