@@ -135,6 +135,12 @@ Additional YAML capability examples, with paths to be supplied by the operator:
 
 Run Warden under an account the agent cannot impersonate. Protect policy, ledger, approval CLI, trusted executables and backend access independently using OS controls. An MCP client that can reach the same database, filesystem, endpoints or tools directly can bypass the gateway. SQLite files and configured upstreams are trusted operator assets. Upstream tools and command binaries can perform side effects according to their own permissions. The gateway scopes access to configured capabilities, with no row-level SQL policy, MCP resource or prompt forwarding, or native model billing integration. Store the ledger on local storage. For HTTP or MCP actions whose response failed, review the upstream outcome before retrying.
 
+## Architecture decisions
+
+- [ADR 001 — Layer SQLite authorization](docs/adr/001-defense-in-depth-sql.md)
+- [ADR 002 — Chain audit events in local SQLite](docs/adr/002-hash-chained-sqlite-ledger.md)
+- [ADR 003 — Quarantine suspicious output and raise write approval](docs/adr/003-untrusted-content-quarantine.md)
+
 ## Development
 
 ```sh
