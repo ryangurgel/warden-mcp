@@ -1,6 +1,6 @@
 # warden-mcp
 
-[![CI · GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-34465B?style=flat-square)](.github/workflows/ci.yml)
+[![CI](https://github.com/ryangurgel/warden-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryangurgel/warden-mcp/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-375977?style=flat-square)](pyproject.toml)
 [![License · MIT](https://img.shields.io/badge/License-MIT-425D51?style=flat-square)](LICENSE)
 
