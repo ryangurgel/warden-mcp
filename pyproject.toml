@@ -1,0 +1,36 @@
+[project]
+name = "warden-mcp"
+version = "0.1.0"
+description = "Zero-Trust Policy Firewall & Audit Proxy for AI Agents and MCP Servers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "anyio>=4.8,<5",
+    "bashlex>=0.18,<0.19",
+    "httpx>=0.28,<0.29",
+    "mcp>=1.28,<2",
+    "pydantic>=2.10,<3",
+    "PyYAML>=6,<7",
+    "sqlglot>=28,<31",
+]
+
+[project.scripts]
+warden-mcp = "warden_mcp.cli:main"
+
+[dependency-groups]
+dev = ["pillow>=11,<13", "pytest>=8,<10", "ruff>=0.12,<1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

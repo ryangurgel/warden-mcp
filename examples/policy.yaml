@@ -1,0 +1,24 @@
+version: 1
+limits:
+  calls: 30
+  credits: 50
+  max_input_bytes: 16384
+  max_output_bytes: 16384
+  approval_ttl_seconds: 300
+injection: quarantine
+tools:
+  documents:
+    kind: file
+    root: documents
+    decision: allow
+    cost: 1
+  inventory:
+    kind: sql
+    database: ../.warden/inventory.sqlite
+    tables: [items]
+    rules:
+      select: allow
+      update: approval
+      insert: deny
+      delete: deny
+    cost: 2
