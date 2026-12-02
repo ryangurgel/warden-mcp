@@ -53,6 +53,44 @@ uv run --locked warden-mcp verify --ledger .warden/audit.sqlite
 uv run --locked warden-mcp replay --ledger .warden/audit.sqlite --session SESSION_ID
 ```
 
+## Synthetic finance and tax review
+
+An enterprise agent can read sample invoices and propose a review-status update on a ledger entry. [The finance policy](examples/finance_policy.yaml) isolates the two capabilities even though they share a database. All records are fictional, and invoice amounts are stored in minor currency units.
+
+| Capability | Table | Allowed | Human approval |
+| --- | --- | --- | --- |
+| `invoice_read` | `invoices` | `SELECT` | — |
+| `ledger_review` | `ledger_entries` | `SELECT` | `UPDATE` |
+
+Both capabilities omit the `DELETE` rule, so Warden denies it by default. The update changes the review flag on a fictional ledger entry.
+
+```sh
+uv run --locked python examples/seed_finance.py
+uv run --locked warden-mcp serve --policy examples/finance_policy.yaml --ledger .warden/finance-audit.sqlite
+```
+
+Use those policy and ledger paths in the MCP client configuration above. Make these `invoke` calls in the same MCP session:
+
+```json
+{"capability":"invoice_read","arguments":{"query":"SELECT invoice_id, currency, amount_minor FROM invoices ORDER BY invoice_id"}}
+{"capability":"ledger_review","arguments":{"query":"UPDATE ledger_entries SET review_status = 'reviewed' WHERE entry_id = 1001"}}
+```
+
+The first call returns two invoices. The second returns `approval_required` without applying the update. In a separate trusted terminal, review the ticket:
+
+```sh
+uv run --locked warden-mcp approve --ledger .warden/finance-audit.sqlite TICKET
+```
+
+Resend the same update in the original MCP session with the ticket as a top-level `approval_id`. Then read back the reviewed entry and try a delete:
+
+```json
+{"capability":"ledger_review","arguments":{"query":"SELECT review_status FROM ledger_entries WHERE entry_id = 1001"}}
+{"capability":"ledger_review","arguments":{"query":"DELETE FROM ledger_entries WHERE entry_id = 1001"}}
+```
+
+The readback returns `reviewed`. The delete returns `denied`. Use `warden-mcp replay --ledger .warden/finance-audit.sqlite` to see the approval and denial events.
+
 ## Policy and controls
 
 [The example policy](examples/policy.yaml) allows document reads and SQLite `SELECT`, requires approval for `UPDATE`, and denies `INSERT` and `DELETE`. Missing SQL rules default to deny. Operator-controlled relative paths resolve from the policy directory. Edit the YAML and restart the server to apply changes.

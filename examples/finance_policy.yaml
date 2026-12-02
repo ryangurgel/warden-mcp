@@ -1,0 +1,23 @@
+# Synthetic finance and tax review. Each capability has its own table scope.
+version: 1
+limits:
+  calls: 20
+  credits: 30
+  approval_ttl_seconds: 300
+injection: quarantine
+tools:
+  invoice_read:
+    kind: sql
+    database: ../.warden/finance.sqlite
+    tables: [invoices]
+    rules:
+      select: allow
+    cost: 1
+  ledger_review:
+    kind: sql
+    database: ../.warden/finance.sqlite
+    tables: [ledger_entries]
+    rules:
+      select: allow
+      update: approval
+    cost: 2
